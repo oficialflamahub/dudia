@@ -1,5 +1,5 @@
 // Guarda o app para abrir sem internet. Dados e arquivos do Google nunca passam por aqui.
-const C = 'dudia-3'
+const C = 'dudia-4'
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', './dudia.js', './index.css', './manifest.webmanifest', './icone-192.png']))) })
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())))
 self.addEventListener('fetch', e => {
